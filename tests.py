@@ -899,7 +899,7 @@ Test the main chat flow: ask a question about the case, get an answer with sourc
 ### Copy and Export
 - Hover the answer and click its "Copy" button. CHECK the button briefly changes to "Copied".
 - Click "Export" in the chat's bottom toolbar. CHECK an "Export Chat" dialog opens with an "Export as" format select and an "Include Sources" option.
-- Keep the default format, turn "Include Sources" on and click "Export". CHECK a file is downloaded (look in the browser's downloads or ~/Downloads).
+- Keep the default format, turn "Include Sources" on and click "Export". CHECK an "Export Started" message says the file will be emailed. (Exports are delivered by email; don't check the mailbox or downloads.)
 
 ### New Chat and History
 - Open the conversation selector at the top of the Chat tab (it shows the current chat's title or "Select a conversation") and choose "New Chat".
@@ -1008,7 +1008,7 @@ From here to the end of the test, this overrides the "abort" rule above: if a CH
 - Hover the summary again and click "Format". Type "Rewrite as a bullet list" in "Formatting instructions (optional)" and click "Apply".
 - CHECK after it finishes the summary is shown as a bulleted list (no error message).
 - Click "Export" in the Summary tab's bottom toolbar and choose "Export as PDF".
-- CHECK a .pdf file is downloaded (look in the browser's downloads or ~/Downloads).
+- CHECK an "Export Started" message says the file will be emailed. (Exports are delivered by email; don't check the mailbox or downloads.)
 
 ## Notes Tab
 - Open the "Notes" tab and type "QA note <6 random digits>" in the editor.
@@ -1017,7 +1017,7 @@ From here to the end of the test, this overrides the "abort" rule above: if a CH
 - Refresh the page and open the Notes tab again.
 - CHECK your note text is still there.
 - Click "Export" in the Notes tab's bottom toolbar and choose "Export as DOCX".
-- CHECK a .docx file is downloaded.
+- CHECK an "Export Started" message says the file will be emailed. (Exports are delivered by email; don't check the mailbox or downloads.)
 
 ## Share the Case
 Do this part last: it logs you out.
@@ -1040,7 +1040,7 @@ Do this part last: it logs you out.
 ### Revoke Access
 - Click "Share", then the trash icon ("Revoke Access") on GUEST_EMAIL.
 - CHECK the guest is removed from the dialog.
-- Log out and open SHARE_LINK again. CHECK an "Access Denied" page says "This share link is invalid or has expired."
+- Log out and open SHARE_LINK again. CHECK a page says "This link is no longer available".
         """,
         # Logs out (Share the Case): own account, see SHARED_ACCOUNT.
         account="logout-workspace",
@@ -1098,7 +1098,7 @@ The event list only renders rows that are on screen. To work with a specific eve
 
 ### Export
 - Clear the filter. Click "Export" in the Chronology tab's toolbar and choose "Export as DOCX".
-- CHECK a .docx file is downloaded (look in the browser's downloads or ~/Downloads).
+- CHECK an "Export Started" message says the file will be emailed. (Exports are delivered by email; don't check the mailbox or downloads.)
 
 ### Reorder Events
 - With no filter, find two neighbouring events in the dated list. Drag the upper one by its timeline dot (the "Reorder event" handle) below the other.
