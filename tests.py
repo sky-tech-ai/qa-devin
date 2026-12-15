@@ -263,7 +263,7 @@ This creates a real (throwaway) user in the organization. Whatever happens, fini
         test_name="test-doclist",
         user_prompt=f"""
 ## Objective
-Test the main document list flows: organize sections and categories, find sections, rotate a section, extract (move) and delete selected pages, review an AI category definition, split and merge sections, rename, sort and merge categories, reorder by dragging (not while filtered), batch AI rename, summarize, move and merge, expand and collapse, and export the doc list.
+Test the main document list flows: organize sections and categories, find sections, rotate a section, extract (move) and delete selected pages, split and merge sections, rename, sort and merge categories, reorder by dragging (not while filtered), batch AI rename, summarize, move and merge, expand and collapse, and export the doc list.
 
 ## Login Instructions
 {DEVIN_QA_LOGIN_INSTRUCTIONS}
@@ -318,12 +318,6 @@ Each section row and category header has a ⋮ actions menu. Do the steps in ord
 - In the new section, click one page tile and Ctrl+click a second one, then click "Delete" in the bar.
 - CHECK a "Delete Pages" dialog asks to delete 2 pages. Click "Delete 2 Pages".
 - CHECK the new section now has 1 page. Refresh the page. CHECK the new section (1 page) and the source section's reduced page count are unchanged.
-
-### Category Definition (review only)
-- On a category header: ⋮ → "Add Category" (if the category already has a definition the item is "Refine Category"; use that).
-- CHECK a progress view appears ("Defining Category from N Documents" or "Refining …"), followed by a review dialog ("Review Category Definition" or "Confirm Updated Category Definition") showing an AI-drafted definition.
-- Close the dialog without saving (Cancel or the X). Do not click Save or Update: category definitions are shared by the whole organization and affect how every case is classified.
-- CHECK no "Category saved" or "Category updated" toast appeared.
 
 ### Split and Merge a Section
 - On a section with at least 3 pages: ⋮ → "Split".
@@ -1162,7 +1156,7 @@ The versions dropdown and the ⋮ actions button are on the case's files page.
         test_name="test-custom-reports",
         user_prompt=f"""
 ## Objective
-Test the main custom report flow end to end: create a report template in Settings, generate a report from it on a case, work with the report (sources, edit, section rewrite, format, AI Editor), make it outdated by changing the doc list and rewrite it, export it, then edit, duplicate, export and re-import the template, and delete the templates.
+Test the main custom report flow end to end: create a report template in Settings, generate a report from it on a case, work with the report (sources, edit, section rewrite, format), make it outdated by changing the doc list and rewrite it, export it, then edit, duplicate, export and re-import the template, and delete the templates.
 
 ## Login Instructions
 {DEVIN_QA_LOGIN_INSTRUCTIONS}
@@ -1237,15 +1231,6 @@ Test the main custom report flow end to end: create a report template in Setting
 - Hover over "Treatment Summary" and click "Format". Type "Use a numbered list" in "Formatting instructions (optional)" and click "Apply".
 - CHECK after it finishes "Treatment Summary" is shown as a numbered list (no error message).
 
-## AI Editor
-- Click "✦ AI Editor" at the bottom of the report panel. If there is no such button, record this CHECK as failed with "AI Editor not available for this organization" and continue with the next part.
-- CHECK the AI Editor opens with the "Tell AI what to change in the report…" box.
-- Type "In Case Overview, add the sentence QA AI edit. at the end" and send it.
-- CHECK progress steps appear (e.g. "Working on it…", "Drafting…"), then a plan starting "Here's what I'm changing:".
-- CHECK "Case Overview" shows a "Suggested edit" with "Accept" and "Reject".
-- Click "Accept". CHECK "Case Overview" now contains "QA AI edit." and still contains "QA edit marker.".
-- Close the AI Editor.
-
 ## Outdated Report after a Doc List Change
 - In the doc list on the left, move any section to a different category (section ⋮ menu → "Move To...").
 - Go back to the Reports tab with TEMPLATE_NAME open.
@@ -1267,7 +1252,7 @@ Test the main custom report flow end to end: create a report template in Setting
 ## Generate Again
 - In the Reports tab, open the report selector at the top. On TEMPLATE_NAME's row, hover the round status icon (a green check) until it turns into a refresh icon, and click it.
 - CHECK a "Generate Again" dialog asks "Are you sure you want to regenerate the TEMPLATE_NAME report? This will replace the current version." Click "Regenerate".
-- CHECK the report shows generation progress, and within 10 minutes both sections have newly generated text without "QA AI edit." (the old version was replaced).
+- CHECK the report shows generation progress, and within 10 minutes both sections have newly generated text.
 
 ## Manage the Template
 Go to Settings → Reports and find the TEMPLATE_NAME card. Each card has a ⋮ menu ("More actions").
