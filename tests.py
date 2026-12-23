@@ -1138,7 +1138,8 @@ The versions dropdown and the ⋮ actions button are on the case's files page.
 - CHECK an "Archive Document" dialog names the file. Click "Archive".
 - CHECK the file is gone from the new version's file list. Note its name as ARCHIVED_FILE.
 - Switch to Master. CHECK ARCHIVED_FILE is still listed there.
-- Select ARCHIVED_FILE's checkbox and click "Add to Version". In the dialog choose the new version under "Select version" and click "Send Files".
+- Select ARCHIVED_FILE's checkbox and wait for "Add to Version" to appear in the selection bar on Master. The earlier "Version ready" message can appear before the new version finishes processing.
+- Click "Add to Version". In the dialog choose the new version under "Select version" and click "Send Files".
 - CHECK "Adding to Version..." is shown, then "Version ready", and the app switches to the new version with ARCHIVED_FILE listed again.
 
 ### Delete Version
