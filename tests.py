@@ -145,7 +145,7 @@ From here to the end of the test, this overrides the "abort" rule above: if a CH
 - Upload "qa-locked.pdf" to this case. Wait for it to finish its first processing step (up to 3 minutes).
 - CHECK the file shows a locked (key) badge, and a banner says "1 file is locked with a password" with a "Start Unlocking" button.
 - Click "Start Unlocking" (or the file's "Unlock" button). CHECK an "Unlock File" dialog asks for the "File Password".
-- Enter "wrong-password" and click "Unlock". CHECK the dialog says "That password didn't work — the file is still locked. Try another one."
+- Enter "wrong-password" and click "Unlock". Wait up to 2 minutes for the asynchronous "Unlocking…" state to finish. Then CHECK the dialog says "That password didn't work — the file is still locked. Try another one." and the "Unlock" button is enabled again.
 - Enter "qa-pass-123" and click "Unlock".
 - CHECK the file starts processing and, within 10 minutes (checking every 30 seconds), its badge turns green ("Processed" on hover).
 
@@ -224,7 +224,7 @@ Open Settings from the avatar menu in the top-right corner ("Settings"). Rules f
 
 ### Billing
 - On "Billing", CHECK the page shows "Manage your subscription, billing, and track usage" and usage counters "Pages Processed", "Cases Created" and "Documents Uploaded" with numbers.
-- If plan cards ("Flex" / "Pro" / "Premium") are shown, CHECK exactly one has a "Current" badge. Do not click any plan button.
+- Only if the plan cards section is rendered with all three cards titled exactly "Flex", "Pro", and "Premium", CHECK exactly one of those cards has a "Current" badge. Trial and custom organizations hide the plan cards section; skip the badge check if the section is absent. Match card titles, not substrings in usage counters (e.g. "Pro" inside "Pages Processed"). Do not click any plan button.
 
 ## Part 4: Login, Logout and Account Forms
 Do this part last: it logs you out.
